@@ -173,12 +173,6 @@ def call_expr(expr, whitelist, scope):
     if isinstance(expr.func, ast.Attribute):
         func_name = expr.func.attr
 
-    if func_name in math_functions:
-        return '{}({})'.format(
-            func_name,
-            ', '.join([pystmt2vega(arg, whitelist, scope) for arg in expr.args])
-        )
-
     raise NameError('name \'{}\' is not defined, only a subset of Python is supported'.format(func_name))
 
 
