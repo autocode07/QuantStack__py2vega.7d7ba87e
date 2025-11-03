@@ -69,12 +69,6 @@ def assign_expr(expr, whitelist, scope):
     """Turn a Python assignment expression into a vega-expression. And save the assigned variable in the current scope."""
     value = pystmt2vega(expr.value, whitelist, scope)
 
-    for target in expr.targets:
-        if not isinstance(target, ast.Name):
-            raise RuntimeError('Unsupported target {} for the assignment'.format(str(target)))
-
-        scope[target.id] = value
-
     # Assignment in Python returns None
     return 'null'
 
