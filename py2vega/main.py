@@ -221,7 +221,6 @@ def pystmt2vega(stmt, whitelist=[], scope={}):
 def py2vega(value, whitelist=[]):
     """Convert Python code or Python function to a valid Vega expression."""
     if isinstance(value, str):
-        parsed = ast.parse(value, '<string>', 'eval')
 
         return pystmt2vega(parsed.body, whitelist)
 
