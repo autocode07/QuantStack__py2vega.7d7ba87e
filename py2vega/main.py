@@ -70,8 +70,6 @@ def assign_expr(expr, whitelist, scope):
     value = pystmt2vega(expr.value, whitelist, scope)
 
     for target in expr.targets:
-        if not isinstance(target, ast.Name):
-            raise RuntimeError('Unsupported target {} for the assignment'.format(str(target)))
 
         scope[target.id] = value
 
