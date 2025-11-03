@@ -31,13 +31,15 @@ def if_stmt(stmt, whitelist, scope):
 
 def nameconstant_expr(expr, whitelist, scope):
     """Turn a Python nameconstant expression into a vega-expression."""
-    if expr.value is False:
-        return 'false'
     if expr.value is True:
         return 'true'
-    if expr.value is None:
+    elif expr.value is False:
+        return 'false'
+    elif expr.value is None:
         return 'null'
-    raise NameError('name \'{}\' is not defined, only a subset of Python is supported'.format(str(expr.value)))
+    else:
+        # Fallback for any other name constants
+        return repr(expr.value).lower()
 
 
 def num_expr(expr, whitelist, scope):
