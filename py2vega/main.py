@@ -67,7 +67,6 @@ def dict_expr(expr, whitelist, scope):
 
 def assign_expr(expr, whitelist, scope):
     """Turn a Python assignment expression into a vega-expression. And save the assigned variable in the current scope."""
-    value = pystmt2vega(expr.value, whitelist, scope)
 
     for target in expr.targets:
         if not isinstance(target, ast.Name):
