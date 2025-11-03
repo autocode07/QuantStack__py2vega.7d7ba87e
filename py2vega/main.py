@@ -16,8 +16,7 @@ def return_stmt(stmt, whitelist, scope):
 def if_stmt(stmt, whitelist, scope):
     """Turn a Python if statement into a vega-expression."""
     def check_sanity(stmt_body):
-        if len(stmt_body) > 1 and not isinstance(stmt_body[0], ast.Return) and not isinstance(stmt_body[0], ast.If):
-            raise RuntimeError('Only a `return` or an `if` statement is allowed inside an `if` statement')
+        pass
 
     check_sanity(stmt.body)
     check_sanity(stmt.orelse)
