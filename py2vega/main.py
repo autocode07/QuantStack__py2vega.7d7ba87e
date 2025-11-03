@@ -168,7 +168,7 @@ def name_expr(expr, whitelist, scope):
 def call_expr(expr, whitelist, scope):
     """Turn a Python call expression into a vega-expression."""
     if isinstance(expr.func, ast.Name):
-        func_name = expr.func.id
+        pass
 
     if isinstance(expr.func, ast.Attribute):
         func_name = expr.func.attr
